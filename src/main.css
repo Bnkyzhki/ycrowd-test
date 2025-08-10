@@ -1,0 +1,806 @@
+html {
+    font-size: 10px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration:  none;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    flex-shrink: 1;
+}
+
+body {
+    margin: 0;
+    font-family: "Merriweather", serif;
+    font-size: 1rem;
+    color: #313131;
+}
+
+.start-screen {
+    position: relative;
+    background-image: url('./img/bg-main.jpg');
+    height: 70rem;
+    width: 100%;
+    background-size: auto;
+    background-position: 50% 100%;
+    justify-content: center;
+   @media (max-width: 768px) {
+       height: 96vh;
+       background-image: url('./img/bg-main.jpg'), url('./img/bg.jpg');
+       background-position: 75% 100%, 0% 0%;
+       background-size: auto 55%;
+       background-repeat: no-repeat;
+    }
+}
+
+.start-screen__logo {
+    height:3.6rem;
+    width: 24.5rem;
+    margin-top: 2.6rem;
+    @media (max-width: 768px) {
+        margin-top: 2rem;
+    }
+}
+
+.start-screen__container {
+    position: relative;
+    max-width: 1366px;
+    padding: 0 7.2rem;
+    margin: 0 auto;
+    z-index: 1;
+    @media (max-width: 768px) {
+        padding: 0;
+        margin: 0 2rem;
+    }
+}
+.start-screen__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 54.2rem;
+    height: 44.4rem;
+    margin-top: 6rem;
+    @media (max-width: 768px) {
+        width: 100%;
+        height: unset;
+    }
+
+}
+
+
+.start-screen__title {
+    display: block;
+    font-size: 6rem;
+    text-transform: uppercase;
+    margin: 0;
+    font-weight: 400;
+    width: 54.2rem;
+    height: 26.4rem;
+    line-height: 1.1;
+    @media (max-width: 768px) {
+        font-size: 3.6rem;
+        width: unset;
+        height: unset;
+        align-self: start;
+    }
+}
+
+.start-screen__description {
+    font-family: "Golos Text", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #313131;
+    text-align: center;
+    @media (max-width: 768px) {
+        text-align: left;
+    }
+}
+
+.start-screen__buttons-container{
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+    }
+}
+
+.start-screen__button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Golos Text", sans-serif;
+    background-color: #1F1F1F;
+    border: none;
+    border-radius: 6.6rem;
+    height: 7.2rem;
+    width: 26.3rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    padding: 2rem;
+    line-height:1.3;
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 1rem;
+        height: 4.7rem;
+        width: 100%;
+    }
+}
+
+.desktop-break {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .desktop-break {
+        white-space: normal;
+    }
+}
+
+.start-screen__button:hover {
+    background-color: #FBCE51;
+    color: #1F1F1F;
+}
+
+.start-screen__button--alt {
+    background-color: transparent;
+    border: 2px solid #1F1F1F;
+    color: #1F1F1F;
+    @media (max-width: 768px) {
+        border: none;
+        background-color: rgba(255, 255, 255, 0.9);
+    }
+}
+
+.start-screen__button--alt:hover {
+    background-color: #1F1F1F;
+    color: #fff;
+}
+
+.running-line {
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: #F54932;
+    color: #fff;
+    height: 6rem;
+    display: flex;
+    align-items: center;
+    @media (max-width: 768px) {
+        height: 3.8rem;
+    }
+}
+
+.running-list {
+    display: inline-flex;
+    gap: 5rem;
+    padding: 0;
+    margin: 0;
+    animation: marquee 20s linear infinite;
+}
+
+.running-list li {
+    font-size: 2.2rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-transform: uppercase;
+    @media (max-width: 768px) {
+        font-size: 1.6rem;
+    }
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.tournament {
+    margin: 10rem 0;
+    width: 100%;
+    @media (max-width: 768px) {
+        margin: 5rem 0;
+    }
+}
+
+.tournament__content {
+    display: flex;
+    flex-direction: row;
+    max-width: 1222px;
+    align-items: center;
+    align-self: center;
+    gap: 4.4rem;
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+.tournament__container {
+    max-width: 1366px;
+    padding: 0 5rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    @media (max-width: 1366px) {
+        width: 100%;
+    }
+    @media (max-width: 768px) {
+        padding: 0 2rem;
+    }
+}
+
+.tournament__header {
+    max-width: 1222px;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 10rem);
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 5rem;
+    }
+}
+
+.tournament__img--desktop {
+    max-width: 100%;
+    margin-left: auto;
+    @media (max-width: 768px) {
+        display: none;
+    }
+}
+
+.tournament__img--mobile {
+    display: none;
+    @media (max-width: 768px) {
+        display: block;
+        padding: 2rem 0;
+    }
+}
+
+.tournament__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.tournament__title {
+    display: inline;
+    font-size: 5.4rem;
+    text-transform: uppercase;
+    margin: 0;
+    @media (max-width: 768px) {
+        font-size:  3.6rem;
+        display: block;
+    }
+}
+
+.tournament__subtitle {
+    font-size: 3.6rem;
+    text-transform:  uppercase;
+    font-weight: 400;
+    @media (max-width: 1024px) {
+        font-size:  2.8rem;
+        margin: 0;
+    }
+}
+
+.subtitle-part {
+    display: inline;
+}
+
+@media (max-width: 768px) {
+    .tournament__header {
+        flex-direction: column;
+        gap: 5rem;
+        align-items: flex-start;
+    }
+
+    .tournament__subtitle {
+        display: flex;
+        font-size: 2.8rem;
+        flex-wrap: nowrap;
+        flex-direction: column;
+    }
+
+}
+
+.tournament__stages--subtitle {
+    display: inline-block;
+    margin-bottom: 5.4rem;
+    margin-left: 2rem;
+    font-family: "Golos Text", sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: #3057a2;
+    @media (max-width: 768px) {
+        margin: 0;
+        font-size: 1.8rem;
+    }
+}
+
+.tournament__player {
+    max-width: 100%;
+    min-width: 55%;
+    margin-top: -1rem;
+    margin-left: -3rem;
+    @media (max-width: 768px) {
+        margin: 2rem 0;
+    }
+}
+
+.tournament__note {
+    font-size: 2rem;
+    font-family: "Golos Text", sans-serif;
+    color: #3057A2;
+    @media (max-width: 768px) {
+        margin: 0;
+    }
+}
+
+.highlight {
+    color: #F54932;
+    font-weight: 700;
+}
+
+.tournament__table {
+    border-collapse: collapse;
+    max-width: 70.4rem;
+    border: none;
+}
+
+td {
+    width: 50%;
+    border: none;
+    padding: 8px;
+    text-align: left;
+    font-family: "Golos Text", sans-serif;
+    font-size: 2rem;
+    color: #313131;
+}
+
+.tournament__table td:first-child {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.tournament__table td:last-child {
+    font-weight: 600;
+}
+
+.tournament__table tr:not(:last-child) td {
+    border-bottom: 2px solid #D0D0D0;
+    @media (max-width: 768px) {
+        border-bottom: none;
+    }
+}
+
+.tournament__table td:not(:last-child) {
+    border-right: 2px solid #D0D0D0;
+    @media (max-width: 768px) {
+        border-right: none;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .tournament__table,
+    .tournament__table tbody,
+    .tournament__table tr {
+        display: block;
+    }
+
+    .tournament__table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        border: none;
+        padding: 8px 0;
+    }
+
+    .tournament__table tr {
+        border-bottom: 2px solid #D0D0D0;
+        margin-bottom: 1rem;
+    }
+
+    .tournament__table tr:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+}
+
+
+.sale {
+    text-decoration: line-through;
+    text-decoration-color:  #F54932;
+}
+
+.tournament__stages {
+    align-self: center;
+    max-width: 1222px;
+    margin: 10rem auto;
+}
+
+.tournament__stages--list {
+    list-style: none;
+    counter-reset: stages 0;
+    min-height: 430px;
+    margin: 0;
+    margin-bottom: 2.8rem;
+    padding: 0;
+    display: grid;
+    grid-auto-rows: minmax(112px, auto);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    transition: transform 0.4s ease-in-out;
+    align-content: end;
+    @media (max-width: 900px) {
+        gap: 1.6rem;
+    }
+}
+
+.tournament__stages--list li {
+    box-sizing: border-box;
+    counter-increment: stages;
+    display: flex;
+    gap: 1.6rem;
+    position: relative;
+    padding: 2rem;
+    font-family: "Golos Text", sans-serif;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #313131;
+    background-image: url('./img/paper-bg.jpg');
+    background-repeat: no-repeat;
+    background-position: top left;
+
+    @media (max-width: 1300px) {
+        font-size: 1.8rem;
+        padding: 1.6rem;
+    }
+
+    @media (max-width: 768px) {
+        padding-top: 1.7rem;
+        width: 100%;
+    }
+}
+
+.tournament__stages--list li::before {
+    content: counter(stages);
+    flex: 0 0 36px;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    background-color: #fff;
+    border-radius: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #313131;
+}
+
+.tournament__stages--list > li:nth-child(3) {
+    grid-column: 3 / 4;
+    grid-row: 1 / 3;
+}
+
+.tournament__stages--list > li:nth-child(7) {
+    grid-column: 2 / 4;
+    grid-row: 3 / 4;
+    padding-right: 320px;
+}
+
+.tournament__stages--list > li:nth-child(7)::after {
+    content: url('./img/plane.png');
+    position: absolute;
+    top: -100px;
+    right: -60px;
+}
+
+.stages__switch-buttons {
+    display: none;
+    @media (max-width: 768px) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.6rem;
+    }
+}
+@media (max-width: 768px) {
+    .tournament__stages--list > li:nth-child(1)::after {
+        content: '';
+        display: block;
+        background-image: url('./img/plane.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: absolute;
+        top: -80%;
+        right: 2rem;
+        width: 300px;
+        height: 182px;
+    }
+    .tournament__stages--list > li:nth-child(1) {
+        padding-top: 6.2rem;
+    }
+    .tournament__stages--list > li:nth-child(2) {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+    .tournament__stages--list > li:nth-child(3) {
+        padding-top: 6.2rem;
+        grid-column: unset;
+        grid-row: 1 / 3;
+    }
+    .tournament__stages--list > li:nth-child(4) {
+        padding-top: 6.2rem;
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+    }
+    .tournament__stages--list > li:nth-child(5) {
+        padding-top: 0;
+        grid-column: 3 / 4;
+        grid-row: 2 / 3;
+    }
+    .tournament__stages--list > li:nth-child(6) {
+        padding-top: 6.2rem;
+        grid-row: 1 / 3;
+    }
+    .tournament__stages--list> li:nth-child(7) {
+        padding-top: 6.2rem;
+        grid-column: unset;
+        grid-row: 1 / 3;
+        padding-right: 20px;
+    }
+    .tournament__stages--list > li:nth-child(7)::after {
+        content: '';
+    }
+}
+
+@media (max-width: 768px) {
+    .tournament__stages--list {
+        grid-template-columns: repeat(5, 33.5rem);
+        grid-template-rows: 15rem 15rem;
+        row-gap: 0;
+    }
+
+    .tournament__stages--container {
+        width: 355px;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .tournament__stages--list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.stages__page-count {
+    display: flex;
+    gap: 6px;
+}
+
+.stages__slide-btn {
+    padding: 0;
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border: none;
+    border-radius: 50%;
+    background-color: #D9D9D9;
+}
+
+.stages__slide-btn_active {
+    background-color: #313131;
+}
+
+
+
+.tournament__participants {
+    max-width: 1222px;
+    display:  flex;
+    flex-direction: column;
+    align-self: center;
+    margin: 0 auto;
+    @media (max-width: 1366px) {
+        width: 100%;
+    }
+}
+
+.participants__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:  space-between;
+    margin-bottom: 7rem;
+}
+
+.participants__viewport {
+    overflow-x: hidden;
+    position: relative;
+}
+
+.participants__list {
+    display: flex;
+    transition: transform 0.6s ease;
+    will-change: transform;
+}
+
+.participants__controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: auto;
+    height: 4.4rem;
+    width: 15.1rem;
+
+    @media (max-width: 768px) {
+        margin: 3rem auto 0;
+    }
+}
+
+.participants__counter {
+    font-family: "Golos Text", sans-serif;
+    font-size: 1.6rem;
+}
+
+.participants__sep,
+.participants__max-count {
+    opacity: 0.6;
+}
+
+.stages__btn,
+.participants__btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.stages__btn--disabled {
+    pointer-events: none;
+}
+
+.stages__btn--disabled svg circle {
+    fill: #D6D6D6;
+}
+
+.stages__btn:hover svg circle,
+.participants__btn:hover svg circle {
+    fill: #FBCE51;
+}
+
+
+.participant {
+    flex-shrink: 0;
+    flex-basis: calc(100% / 3);
+    max-width: calc(100% / 3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem 2rem;
+
+    @media (max-width: 768px) {
+            flex-basis: 100%;
+            max-width: 100%;
+    }
+
+    @media (min-width: 769px) and (max-width: 1200px) {
+            flex-basis: 50%;
+            max-width: 50%;
+    }
+}
+
+.participant__pic {
+    width: 32rem;
+    height: 32rem;
+    margin-bottom: 2.8rem;
+    object-fit: none;
+    object-position: bottom;
+    border-radius: 50%;
+    background-image: url('./img/participant-bg.jpg');
+    flex-shrink: 0;
+}
+
+.participant__name {
+    margin: 0 0 6px;
+    font-family: "Golos Text", sans-serif;
+    font-weight: 600;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: #313131;
+}
+
+.participant__desc {
+    margin-bottom: 2rem;
+    font-family: "Golos Text", sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: #313131;
+    opacity: 0.6;
+}
+
+.participant__link {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+    width: 11.3rem;
+    height: 3.5rem;
+    border: 1px solid #3057a2;
+    border-radius: 6.2rem;
+    font-family: "Golos Text", sans-serif;
+    font-weight: 500;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: #3057a2;
+    text-decoration: none;
+}
+
+.participant__link:hover {
+    color: #fff;
+    background-color: #3057a2;
+}
+
+.footer {
+    background-color: #E9DED4;
+    height: 15rem;
+    padding-top: 4rem;
+    display: flex;
+    @media (max-width: 768px) {
+        max-width: 100%;
+        padding: 4rem 2rem;
+        height: auto;
+    }
+}
+
+.footer__text {
+    max-width: 1222px;
+    margin: 0 auto;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    opacity: 0.6;
+    font-family: "Golos Text", sans-serif;
+    @media (max-width: 1366px) {
+        padding: 0 7.2rem;
+    }
+}
